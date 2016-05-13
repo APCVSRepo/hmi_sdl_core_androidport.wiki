@@ -44,25 +44,36 @@ $export PATH=$PATH:/opt/android-18-toolchain/bin
 ```
 
 # Android sdl build
-1. Clone the hmi_sdl_android code:
+
+**step_1:**<br> 
+&nbsp;&nbsp;Clone the hmi_sdl_android code:
 ```
 $git clone https://github.com/APCVSRepo/hmi_sdl_android.git
 $cd hmi_sdl_anroid
 ```
-2. Create a new directory
+**step_2:**<br> 
+&nbsp;&nbsp;Create a new directory
 ```
 $sudo mkdir android_SDL_build
 $cd android_SDL_build
 ```
-3. Enter this directory, run:
+**step_3:**<br> 
+&nbsp;&nbsp;Enter this directory, run:
 ```
-$cmake -DSYSTEM_NAME="Android" -DCMAKE_BUILD_TYPE="Release" -DCOMPILER_PATH="opt/android-18-toolchain" -DBUILD_TARGET_LIBRARY=ON ../sdl_core
+$cmake -DSYSTEM_NAME="Android" -DCMAKE_BUILD_TYPE="Release" -DCOMPILER_PATH="opt/android-18-toolchain" 
+-DBUILD_TARGET_LIBRARY=ON ../sdl_core
 ``` 
-_COMPILER_PATH_ should be the NDK root directory which we have configured in above setting.<br>
-After running this step, you will see display remind information: "current build system is Android"<br>
-4. Waiting step 3 is finished, then run ```make``` command<br>
-5. Waiting step 4 is finished, run command ```make install```, after finishing this step, will generate a bin directory in current directory<br>
-6. Check the dynamic library file **libsmartDeviceLinkCore.so** is generated in directory ./bin, copy the file libsmartDeviceLinkCore.so to hmi_sdk directory ../hmi_sdk/hmi_sdk/Library/android/sdl, copy other files under ./bin directory to hmi_sdk directory ../hmi_sdk/hmi_sdk/Library/android/sdl/config/.<br>
+&nbsp;&nbsp;_COMPILER_PATH_ should be the NDK root directory which we have configured in above setting.<br>
+&nbsp;&nbsp;During this step running, you will notice a display remind information: "current build system is Android"<br>
+**step_4:**<br>
+&nbsp;&nbsp;Waiting until step_3 is finished<br> 
+&nbsp;&nbsp;Run ```make``` command<br>
+**step_5:**<br> 
+&nbsp;&nbsp;Waiting until step_4 is finished<br>
+&nbsp;&nbsp;Run command ```make install```, after finishing this step, will generate a bin directory in current directory<br>
+**step_6:**<br>
+&nbsp;&nbsp;Check the dynamic library file **libsmartDeviceLinkCore.so** is generated in directory ./bin<br>
+&nbsp;&nbsp;Copy the file libsmartDeviceLinkCore.so to hmi_sdk directory ../hmi_sdk/hmi_sdk/Library/android/sdl, copy other files under ./bin directory to hmi_sdk directory ../hmi_sdk/hmi_sdk/Library/android/sdl/config/.<br>
 ```
 $cp ./bin/libsmartDeviceLinkCore.so ../hmi_sdk/hmi_sdk/Library/android/sdl
 $find ./ -type f -not -iname "libsmartDeviceLinkCore.so" -exec cp {} ../hmi_sdk/hmi_sdk/Library/android/sdl/config/ \;
