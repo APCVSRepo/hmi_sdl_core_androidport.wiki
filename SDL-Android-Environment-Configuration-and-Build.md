@@ -19,7 +19,7 @@ Download and extract [Android NDK](http://developer.android.com/ndk/downloads/in
 making sure to download the correct version for your development platform.<br>
 You must agree the Android Software Development Kit License before downloading.<br>
 
-After expand the archive in the folder where you want to install(e.g.:/home/ndk/), install [standalone toolchain](developer.android.com/ndk/guides/standalone_toolchain.html) so that you can use the toolchains with Android NDK independently:
+After expand the archive in the folder where you want to install(e.g.:/home/ndk/), install [standalone toolchain](http://developer.android.com/ndk/guides/standalone_toolchain.html) so that you can use the toolchains with Android NDK independently:
 
 The table below specifies the API Level supported by each version of the Android platform
 
@@ -34,7 +34,7 @@ API Level |  15 | 14 | 13 | 12 | 11 | 10 | 9
 $pwd
 /home/ndk/android-ndk-r11c
 $cd build/tools
-$sudo ./make-standalone-toolchain.sh --platform=android-18 --ndk-dir=/home/ndk/android-ndk-r11c --install-dir=/opt/android-18-toolchain --toolchian=arm-linux-androideabi=4.9
+$sudo ./make-standalone-toolchain.sh --platform=android-18 --ndk-dir=/home/ndk/android-ndk-r11c --install-dir=/opt/android-18-toolchain --toolchian=arm-linux-androideabi-4.9
 
 ```
 Export environment variable identifying the path to the NDK build and cross-compiler
@@ -58,10 +58,10 @@ $cd android_SDL_build
 ```
 $cmake -DSYSTEM_NAME="Android" -DCMAKE_BUILD_TYPE="Release" -DCOMPILER_PATH="opt/android-18-toolchain" -DBUILD_TARGET_LIBRARY=ON ../sdl_core
 ``` 
-COMPILER_PAPTH should be the NDK root directory which we configured in above setting.<br>
+_COMPILER_PATH_ should be the NDK root directory which we have configured in above setting.<br>
 After running this step, you will see display remind information: "current build system is Android"<br>
 4. Waiting step 3 is finished, then run ```make``` command<br>
-5. Waiting step 4 is finished, run command ```make install``, after finishing this step, will generate a bin directory in current directory<br>
+5. Waiting step 4 is finished, run command ```make install```, after finishing this step, will generate a bin directory in current directory<br>
 6. Check the dynamic library file **libsmartDeviceLinkCore.so** is generated in directory ./bin, copy the file libsmartDeviceLinkCore.so to hmi_sdk directory ../hmi_sdk/hmi_sdk/Library/android/sdl, copy other files under ./bin directory to hmi_sdk directory ../hmi_sdk/hmi_sdk/Library/android/sdl/config/.<br>
 ```
 $cp ./bin/libsmartDeviceLinkCore.so ../hmi_sdk/hmi_sdk/Library/android/sdl
